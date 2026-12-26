@@ -1,5 +1,22 @@
 <!doctype html>
-<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Odds of Us · Match calculator</title>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>How rare is your type? | Odds of Us</title>
+<link rel="canonical" href="https://findodd.vercel.app/">
+<meta name="description" content="Set your preferences and see your match odds in a fictional dating pool. Just for fun.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Odds of Us">
+<meta property="og:url" content="https://findodd.vercel.app/">
+<meta property="og:title" content="How rare is your type? | Odds of Us">
+<meta property="og:description" content="Set your preferences and see your match odds in a fictional dating pool. Just for fun.">
+<meta property="og:image" content="https://findodd.vercel.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How rare is your type? Two smiling hearts holding hands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How rare is your type? | Odds of Us">
+<meta name="twitter:description" content="Set your preferences and see your match odds in a fictional dating pool. Just for fun.">
+<meta name="twitter:image" content="https://findodd.vercel.app/og-image.png">
+<meta name="twitter:image:alt" content="How rare is your type? Two smiling hearts holding hands.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffaf6;color:#311d29;font:15px Arial,sans-serif;--red:#dc3553}header,.row,button,.logo{display:flex;align-items:center;justify-content:space-between}header{max-width:1180px;margin:auto;padding:26px 5%}.logo,h2{font:bold 26px Georgia;letter-spacing:-1.1px;gap:9px;margin:0}button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}button{gap:7px;justify-content:center;font-size:14px;font-weight:600}button:hover{filter:brightness(.9);color:var(--red)}svg{display:block}main{max-width:1010px;padding:0 24px 36px;margin:auto;text-align:center}h1{font:normal clamp(46px,5.6vw,78px)/1.06 Georgia;letter-spacing:-.057em;margin:27px 0 17px}em{color:var(--red);position:relative}em svg{position:absolute;width:95%;bottom:-7px;left:3%}p{color:#75656a;line-height:1.55;margin:0}main>p{font-size:17px}.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:24px;margin:36px 0 20px}section,aside,dialog{border-radius:27px;border:1px solid #efdfda;padding:32px;background:white;box-shadow:0 8px 28px #73312208}section{text-align:left}#reset{font-size:13px;color:#826f74;font-weight:400}.label,label{font-size:14px;font-weight:600;display:block;margin:25px 0 11px}.group,.pair{display:flex;gap:9px}.group button,select{flex:1;border:1px solid #e7dedd;border-radius:12px;height:48px;font-size:14px;font-weight:500}.group button[aria-pressed=true]{background:#fff0f1;border-color:#eb5066;color:#cf2443;font-weight:bold}.group svg{width:20px;height:20px}.row .label{margin:0}.slider{margin:27px 0 0}output{color:#c62446;font-size:14px;font-weight:bold}.track{position:relative;height:24px;margin-top:10px;display:flex;align-items:center}.track div{height:6px;width:100%;border-radius:8px;background:linear-gradient(to right,#f4e8e6 var(--a),#ec4963 var(--a),#ec4963 var(--b),#f4e8e6 var(--b))}input{appearance:none;position:absolute;width:100%;margin:0;background:transparent;pointer-events:none;height:6px}input::-webkit-slider-thumb{appearance:none;background:white;border:3px solid #e83e5a;width:20px;height:20px;box-shadow:0 2px 5px #70263330;border-radius:50%;pointer-events:auto;cursor:grab}input::-moz-range-thumb{background:white;border:3px solid #e83e5a;width:15px;height:15px;border-radius:50%;pointer-events:auto;cursor:grab}.ends{font-size:12px;color:#84757b;margin-top:3px}.pair{gap:14px}.pair label{flex:1;min-width:0;margin-bottom:0}select{display:block;margin-top:10px;width:100%;padding:0 12px;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23432d37' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
 aside{background:linear-gradient(160deg,#ffe5e8,#ffede4);border-color:#ffdad9;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.art{width:100%;height:176px;margin:-8px 0 6px}.cap{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;color:#904054}strong{display:block;font:normal 86px/1.12 Georgia;letter-spacing:-5px;color:#c82046;margin:4px 0}#summary{font-size:16px;color:#633443}#share{background:#d82f51;border-radius:14px;color:white;width:100%;height:52px;font-size:16px;gap:10px;margin-top:24px;box-shadow:0 5px 12px #bc254520}small{color:#89767a;font-size:13px}dialog{max-width:min(440px,92vw);color:inherit}dialog p{margin-top:15px;font-size:14px}dialog::backdrop{background:#32152366}#close{font-size:24px}#manual{width:100%}
@@ -103,6 +120,21 @@ select{font-size:12px;padding-left:6px;background-position:right 5px center}
 .tones button:before{width:24px;height:24px}
 output{font-size:13px}
 }
+
+#sharing{padding:20px;width:min(420px,96vw);max-width:96vw;max-height:94dvh}
+#sharing h2{font-size:24px}
+#sharing .row{padding-bottom:10px}
+#sharing button,#sharing a{min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:13px;color:inherit;font:600 14px Arial;text-decoration:none;gap:8px}
+#sharing .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#sharing .actions>*{background:#fff2f2;border:1px solid #f8d9dd;text-align:center}
+#sharing #tweet{background:#201e23;color:white;border-color:#201e23}
+#sharing #dismiss{font-size:26px;width:44px}
+#sharing canvas{width:100%;display:block;height:auto;border-radius:16px}
+#sharing p{font-size:13px;margin:12px 0;line-height:1.4;text-align:center}
+#sharing [hidden]{display:none!important}
+#sharing #feedback:not(:empty){color:#ad2441;font-weight:bold}
+#sharing textarea{padding:10px;border-radius:10px;height:84px}
+@media(max-width:550px){#sharing{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:12px 16px max(18px,env(safe-area-inset-bottom))}}
 </style>
 <header><div class=logo><svg width="38" height="36" viewBox="0 0 40 38"><path fill="#e43856" d="M20 35Q-8 18 5 6Q13 0 20 10Q29 -1 36 8Q45 19 20 35"/><path d="M10 16Q5 28 29 16L26 22M29 16L22 15" fill=none stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>Odds of Us</div><button onclick="info.showModal()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v6m0-10v2"/></svg>How it works</button></header>
 <main><h1>How rare is <em>your type?<svg viewBox="0 0 300 15"><path fill="#ff97a4" d="M1 12Q127 -9 298 9Q170 4 4 15Z"/></svg></em></h1>
@@ -129,9 +161,22 @@ output{font-size:13px}
 <use href="#heart" fill="url(#r)" transform="translate(121 81) rotate(-12) scale(1.12)"/><use href="#heart" fill="url(#p)" transform="translate(218 81) rotate(12)"/>
 <use href="#star" x="55" y="33"/><use href="#star" x="280" y="120"/><use href="#star" transform="translate(26 122) scale(.6)"/><path fill="#ed385b" d="M177 30Q153 7 168 6Q175 6 176 14Q184 0 191 8Q196 17 177 30"/><path stroke="#c64763" stroke-width="3" stroke-linecap="round" d="M301 44l8 -6m-17 -2l3 -10M32 61l-9 -4m16 -5l-4 -9"/>
 </svg><div aria-live=polite><div class=cap>Your match odds</div><strong id=result></strong><p id=summary></p></div>
-<button id=share><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6 -5m-6 7l6 5"/></svg><span>Share my result</span></button><textarea hidden id=manual readonly></textarea><div id=notice role=status hidden>Result copied!</div></aside></div>
+<button id=share aria-haspopup=dialog><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6 -5m-6 7l6 5"/></svg><span>Share my result</span></button><div id=notice role=status hidden>Result copied!</div></aside></div>
 <small>Just for fun · Based on a fictional dating pool</small></main>
 <dialog id=info><div class=row><h2>How it works</h2><button id=close aria-label=Close onclick="info.close()">×</button></div><p>Imagine a pool of single adults of your chosen gender. The percentage is the share who meet all your filters. Every gender uses the same fictional assumptions.</p><p>Each age from 18 to 65 is equally likely. Height follows a bell curve centred at 168 cm with a 10 cm standard deviation, limited to 140–210 cm.</p><p>We assume 60%, 30%, 12%, 3% and 1% meet the five increasing income thresholds. Smoking shares are 70% non-smokers, 20% occasional and 10% regular.</p><p>Each of the five skin tone swatches represents 20% of this imaginary pool. Choosing two includes 40%. These equal shares are just game rules.</p><p>We multiply the shares as if the traits were independent. Real traits can be related, and this can’t predict attraction or whether you’ll meet someone.</p></dialog>
+<dialog id="sharing" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">Share your odds</h2><button id="dismiss" aria-label="Close sharing">×</button></div>
+<canvas id="card" width="1200" height="750" role="img"></canvas>
+<p>Copy the image first, then paste it into your post on X.</p>
+<div class="actions">
+<button id="copyPic"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3Q2 13 2 11V4Q2 2 4 2H11Q13 2 13 4V5"/></svg>Copy image</button>
+<a id="tweet" target="_blank" rel="noopener noreferrer">Share to X ↗</a>
+<a id="savePic" download="odds-of-us.png">Save image</a>
+<button id="otherShare">More options</button>
+</div>
+<p id="feedback" role="status"></p>
+<textarea hidden id=manual aria-label="Share text" readonly></textarea>
+</dialog>
 <script>
 const group=document.querySelector('.group'),names=['Women','Men','Non-binary']
 const tones=Array.from(document.querySelectorAll('.tones button'))
@@ -228,7 +273,96 @@ manual.hidden=true;share.lastElementChild.textContent='Share my result'
 income.onchange=smoke.onchange=update
 reset.onclick=()=>{selected.clear();feet=false;gender=income.selectedIndex=smoke.selectedIndex=0;sliders.forEach(s=>s.reset());update()}
 reset.click()
+const ui = Object.fromEntries(['sharing','dismiss','card','tweet','copyPic','savePic','otherShare','feedback','manual'].map(id=>[id,document.getElementById(id)]))
+const mascot = new Image()
+const art = document.querySelector('.art').cloneNode(true)
+art.setAttribute('width','680')
+art.setAttribute('height','370')
+mascot.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art))
+let picture, caption, downloadURL
+
+async function renderCard(percentage){
+  const c=ui.card.getContext('2d')
+  const bg=c.createLinearGradient(0,0,1200,750)
+  bg.addColorStop(0,'#ffe1e8')
+  bg.addColorStop(.56,'#fff6ed')
+  bg.addColorStop(1,'#ffdbd9')
+  c.fillStyle=bg
+  c.fillRect(0,0,1200,750)
+  c.textAlign='center'
+  function line(text,y,font,color){
+    c.fillStyle=color
+    c.font=font
+    c.fillText(text,600,y,1100)
+  }
+  line('Odds of Us',78,'bold 48px Georgia','#351d29')
+  try{
+    await mascot.decode()
+    c.drawImage(mascot,390,98,420,229)
+  }catch{
+    line('♥',265,'156px Georgia','#dd3655')
+  }
+  line('M Y   M A T C H   O D D S',390,'bold 30px Arial','#80314a')
+  line(percentage,575,'bold 184px Georgia','#c82046')
+  line('How rare is your type?',654,'italic 52px Georgia','#351d29')
+  line('Just for fun · Fictional dating pool',715,'26px Arial','#73515c')
+  return new Promise((resolve,reject)=>ui.card.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG unavailable')),'image/png'))
+}
 share.onclick=async()=>{
-let text='My type matches '+result.textContent+' of the fictional dating pool on Odds of Us. How rare is yours?'
-try{if(navigator.share){try{await navigator.share({text});return}catch(err){if(err.name==="AbortError")return}}await navigator.clipboard.writeText(text);notice.hidden=false}catch(e){if(e.name!=='AbortError'){manual.hidden=false;manual.value=text;manual.select()}}}
+  const odds=result.textContent
+  caption='My type is '+odds+' of the fictional dating pool. My standards need a reality check 😭 How rare is yours?'
+  caption+=' https://findodd.vercel.app/'
+  ui.tweet.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(caption)
+  ui.feedback.textContent=''
+  ui.manual.hidden=true
+  ui.card.setAttribute('aria-label','My match odds are '+odds+' in a fictional dating pool')
+  ui.copyPic.disabled=true
+  ui.savePic.hidden=true
+  ui.otherShare.textContent=navigator.share?'More options':'Copy text'
+  ui.sharing.showModal()
+  ui.sharing.scrollTop=0
+  picture=null
+  try{
+    const png=await renderCard(odds)
+    if(!ui.sharing.open)return
+    picture=new File([png],'odds-of-us.png',{type:'image/png'})
+    ui.savePic.href=downloadURL=URL.createObjectURL(png)
+    ui.savePic.hidden=false
+    ui.copyPic.disabled=false
+  }catch{
+    ui.feedback.textContent='Couldn’t create the PNG. You can still share the text.'
+  }
+}
+ui.dismiss.onclick=()=>ui.sharing.close()
+ui.sharing.onclose=()=>{
+  if(downloadURL)URL.revokeObjectURL(downloadURL)
+  ui.savePic.removeAttribute('href')
+  picture=null
+}
+ui.copyPic.onclick=async()=>{
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'image/png':picture})])
+    ui.feedback.textContent='Image copied! Paste it into X or a chat.'
+  }catch{
+    ui.feedback.textContent='Image copying is unavailable here. Tap Save image to attach it instead.'
+  }
+}
+ui.otherShare.onclick=async()=>{
+  if(navigator.share){
+    try{
+      const data={text:caption}
+      if(picture && navigator.canShare?.({files:[picture]}))data.files=[picture]
+      await navigator.share(data)
+      return
+    }catch(err){if(err.name==='AbortError')return}
+  }
+  try{
+    await navigator.clipboard.writeText(caption)
+    ui.feedback.textContent='Text copied!'
+  }catch{
+    ui.manual.hidden=false
+    ui.manual.value=caption
+    ui.manual.select()
+  }
+}
 </script></html>
