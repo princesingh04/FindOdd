@@ -135,10 +135,31 @@ output{font-size:13px}
 #sharing #feedback:not(:empty){color:#ad2441;font-weight:bold}
 #sharing textarea{padding:10px;border-radius:10px;height:84px}
 @media(max-width:550px){#sharing{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:12px 16px max(18px,env(safe-area-inset-bottom))}}
+
+#panel [hidden]{display:none}
+#reveal{width:100%;height:52px;background:linear-gradient(105deg,#e63958,#c3224b);color:white;font-size:16px;border-radius:15px;box-shadow:0 5px 12px #bc254520;margin-top:15px}
+#reveal:after{content:"";width:8px;height:8px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg);margin-left:5px}
+#reveal:disabled{cursor:progress}
+#reveal:disabled:after{display:none}
+#panel:not([data-state=ready]) strong{letter-spacing:.03em}
+@media(prefers-reduced-motion:no-preference){
+  #panel[data-state=busy] .art{animation:bounce .42s ease-in-out infinite alternate}
+  #panel[data-state=ready] strong{animation:pop .34s ease-out}
+  @keyframes bounce{to{transform:translateY(-6px) rotate(-3deg)}}
+  @keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+}
+@media(max-width:750px){
+  #panel{grid-row:2;top:auto;bottom:max(6px,env(safe-area-inset-bottom));min-height:98px;box-shadow:0 -4px 20px #8522410b}
+  #panel:not([data-state=ready]){grid-template-columns:31% 1fr;gap:16px;padding:10px 16px}
+  #panel:not([data-state=ready]) [aria-live]{display:none}
+  #reveal{margin:0;height:50px}
+  input,select,button{scroll-margin-top:16px;scroll-margin-bottom:120px}
+  .art{max-height:80px}
+}
 </style>
 <header><div class=logo><svg width="38" height="36" viewBox="0 0 40 38"><path fill="#e43856" d="M20 35Q-8 18 5 6Q13 0 20 10Q29 -1 36 8Q45 19 20 35"/><path d="M10 16Q5 28 29 16L26 22M29 16L22 15" fill=none stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>Odds of Us</div><button onclick="info.showModal()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v6m0-10v2"/></svg>How it works</button></header>
 <main><h1>How rare is <em>your type?<svg viewBox="0 0 300 15"><path fill="#ff97a4" d="M1 12Q127 -9 298 9Q170 4 4 15Z"/></svg></em></h1>
-<p>Set your preferences and watch the odds change.</p>
+<p>Set your preferences, then reveal your odds.</p>
 <div class=grid><section><div class=row><h2>Your preferences</h2><button id=reset><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8a7 7 0 1 1 1 7M3 2v6h6"/></svg>Reset</button></div>
 <div class=label>I'm looking for</div><div class=group role=group aria-label="Partner gender"></div>
 <div id=ranges></div>
@@ -152,7 +173,7 @@ output{font-size:13px}
 <button style="--tone:#935535">Brown</button>
 <button style="--tone:#502e26">Deep</button>
 </div></section>
-<aside><svg class=art viewBox="0 0 340 185" aria-hidden=true>
+<aside id="panel" data-state="waiting"><svg class=art viewBox="0 0 340 185" aria-hidden=true>
 <defs><linearGradient id=r x2=".4" y2="1"><stop stop-color="#ff7580"/><stop offset="1" stop-color="#f02c50"/></linearGradient><linearGradient id=p x2=".5" y2="1"><stop stop-color="#ffbac2"/><stop offset="1" stop-color="#ff8194"/></linearGradient>
 <g id=heart stroke="#501d30" stroke-width="2.4" stroke-linecap="round"><path d="M0 45C-12 36 -66 3 -48 -30Q-31 -57 0 -32Q27 -58 47 -33C70 -2 17 33 0 45Z"/><path d="M-40 -19q2 -9 10 -12" stroke="white" stroke-width="5" fill="none"/><g fill="#48162a" stroke="none"><ellipse cx="-11" cy="-6" rx="3.1" ry="5.7"/><ellipse cx="14" cy="-6" rx="3.1" ry="5.7"/></g><path d="M-4 2q6 9 12 0" fill="none"/><path d="M-26 2h7M21 2h7" stroke="#fff" opacity=".54" stroke-width="6"/></g><path id=star d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="#ffba41" stroke="#562135" stroke-width="1.6"/></defs>
 <ellipse cx="169" cy="169" rx="94" ry="6" fill="#f9c4c6"/>
@@ -161,7 +182,7 @@ output{font-size:13px}
 <use href="#heart" fill="url(#r)" transform="translate(121 81) rotate(-12) scale(1.12)"/><use href="#heart" fill="url(#p)" transform="translate(218 81) rotate(12)"/>
 <use href="#star" x="55" y="33"/><use href="#star" x="280" y="120"/><use href="#star" transform="translate(26 122) scale(.6)"/><path fill="#ed385b" d="M177 30Q153 7 168 6Q175 6 176 14Q184 0 191 8Q196 17 177 30"/><path stroke="#c64763" stroke-width="3" stroke-linecap="round" d="M301 44l8 -6m-17 -2l3 -10M32 61l-9 -4m16 -5l-4 -9"/>
 </svg><div aria-live=polite><div class=cap>Your match odds</div><strong id=result></strong><p id=summary></p></div>
-<button id=share aria-haspopup=dialog><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6 -5m-6 7l6 5"/></svg><span>Share my result</span></button><div id=notice role=status hidden>Result copied!</div></aside></div>
+<button id="reveal">Find the odds</button><button hidden id=share aria-haspopup=dialog><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6 -5m-6 7l6 5"/></svg><span>Share my result</span></button></aside></div>
 <small>Just for fun · Based on a fictional dating pool</small></main>
 <dialog id=info><div class=row><h2>How it works</h2><button id=close aria-label=Close onclick="info.close()">×</button></div><p>Imagine a pool of single adults of your chosen gender. The percentage is the share who meet all your filters. Every gender uses the same fictional assumptions.</p><p>Each age from 18 to 65 is equally likely. Height follows a bell curve centred at 168 cm with a 10 cm standard deviation, limited to 140–210 cm.</p><p>We assume 60%, 30%, 12%, 3% and 1% meet the five increasing income thresholds. Smoking shares are 70% non-smokers, 20% occasional and 10% regular.</p><p>Each of the five skin tone swatches represents 20% of this imaginary pool. Choosing two includes 40%. These equal shares are just game rules.</p><p>We multiply the shares as if the traits were independent. Real traits can be related, and this can’t predict attraction or whether you’ll meet someone.</p></dialog>
 <dialog id="sharing" aria-labelledby="shareTitle">
@@ -262,26 +283,49 @@ return [x,y]}}})
 function weight(x,y){let s=0;for(let i=x;i<=y;i++)s+=Math.exp(-.5*((i-168)/10)**2);return s}
 function update(){
 tones.forEach((button,i)=>button.setAttribute('aria-pressed',i?selected.has(i):!selected.size))
-notice.hidden=true
+
 Array.from(group.children).forEach((b,i)=>b.setAttribute('aria-pressed',gender===i))
+const values=sliders.map(s=>s.read())
+const key=JSON.stringify([values,gender,income.selectedIndex,smoke.selectedIndex,[...selected]])
+if(key===previous)return
+previous=key
+revision++
+panel.dataset.state='waiting'
+reveal.hidden=false
+reveal.disabled=false
+reveal.textContent='Find the odds'
+share.hidden=true
+result.textContent='? ? ?'
+summary.textContent='Ready to find out?'
+if(downloadURL)URL.revokeObjectURL(downloadURL)
+downloadURL=picture=caption=null
+ui.savePic.removeAttribute('href')
+ui.tweet.removeAttribute('href')
+ui.card.removeAttribute('aria-label')
+if(ui.card.hasAttribute('data-drawn')){ui.card.width=1200;ui.card.removeAttribute('data-drawn')}
+}
+function calculate(){
 let [[a,b],[x,y]]=sliders.map(s=>s.read())
 let p=(b-a+1)/48*weight(x,y)/weight(140,210)*[1,.6,.3,.12,.03,.01][income.selectedIndex]*[1,.7,.2,.1][smoke.selectedIndex]*(selected.size/5||1)
 result.textContent=p<.0001?'<0.01%':Number((100*p).toFixed(2))+'%'
 summary.textContent=(p===1?'All':p>.25?'About '+Math.round(p*1000)+' in 1,000':'About 1 in '+Math.round(1/p).toLocaleString('en-IN'))+[' women',' men',' non-binary people'][gender]
-manual.hidden=true;share.lastElementChild.textContent='Share my result'
+
 }
 income.onchange=smoke.onchange=update
-reset.onclick=()=>{selected.clear();feet=false;gender=income.selectedIndex=smoke.selectedIndex=0;sliders.forEach(s=>s.reset());update()}
-reset.click()
+reset.onclick=()=>{previous=null;selected.clear();feet=false;gender=income.selectedIndex=smoke.selectedIndex=0;sliders.forEach(s=>s.reset());update()}
 const ui = Object.fromEntries(['sharing','dismiss','card','tweet','copyPic','savePic','otherShare','feedback','manual'].map(id=>[id,document.getElementById(id)]))
+const panel=document.getElementById('panel'), reveal=document.getElementById('reveal')
+let revision=0, previous=null
+let picture, caption, downloadURL
+
+async function renderCard(percentage,run){
 const mascot = new Image()
 const art = document.querySelector('.art').cloneNode(true)
 art.setAttribute('width','680')
 art.setAttribute('height','370')
 mascot.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(art))
-let picture, caption, downloadURL
 
-async function renderCard(percentage){
+  ui.card.dataset.drawn='yes'
   const c=ui.card.getContext('2d')
   const bg=c.createLinearGradient(0,0,1200,750)
   bg.addColorStop(0,'#ffe1e8')
@@ -298,8 +342,10 @@ async function renderCard(percentage){
   line('Odds of Us',78,'bold 48px Georgia','#351d29')
   try{
     await mascot.decode()
+    if(run!==revision)return
     c.drawImage(mascot,390,98,420,229)
   }catch{
+    if(run!==revision)return
     line('♥',265,'156px Georgia','#dd3655')
   }
   line('M Y   M A T C H   O D D S',390,'bold 30px Arial','#80314a')
@@ -308,7 +354,23 @@ async function renderCard(percentage){
   line('Just for fun · Fictional dating pool',715,'26px Arial','#73515c')
   return new Promise((resolve,reject)=>ui.card.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG unavailable')),'image/png'))
 }
-share.onclick=async()=>{
+reset.click()
+reveal.onclick=async()=>{
+  if(panel.dataset.state!=='waiting')return
+  const run=revision
+  panel.dataset.state='busy'
+  reveal.disabled=true
+  reveal.textContent='Calculating…'
+  summary.textContent='Checking your preferences…'
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    await new Promise(resolve=>setTimeout(resolve,850))
+  if(run!==revision)return
+  calculate()
+  panel.dataset.state='ready'
+  reveal.hidden=true
+  share.hidden=false
+  share.focus({preventScroll:true})
+  panel.scrollIntoView({block:'nearest'})
   const odds=result.textContent
   caption='My type is '+odds+' of the fictional dating pool. My standards need a reality check 😭 How rare is yours?'
   caption+=' https://findodd.vercel.app/'
@@ -319,25 +381,26 @@ share.onclick=async()=>{
   ui.copyPic.disabled=true
   ui.savePic.hidden=true
   ui.otherShare.textContent=navigator.share?'More options':'Copy text'
-  ui.sharing.showModal()
-  ui.sharing.scrollTop=0
   picture=null
   try{
-    const png=await renderCard(odds)
-    if(!ui.sharing.open)return
+    const png=await renderCard(odds,run)
+    if(run!==revision)return
     picture=new File([png],'odds-of-us.png',{type:'image/png'})
     ui.savePic.href=downloadURL=URL.createObjectURL(png)
     ui.savePic.hidden=false
     ui.copyPic.disabled=false
   }catch{
+    if(run!==revision)return
     ui.feedback.textContent='Couldn’t create the PNG. You can still share the text.'
   }
 }
 ui.dismiss.onclick=()=>ui.sharing.close()
-ui.sharing.onclose=()=>{
-  if(downloadURL)URL.revokeObjectURL(downloadURL)
-  ui.savePic.removeAttribute('href')
-  picture=null
+share.onclick=()=>{
+  if(panel.dataset.state!=='ready')return
+  if(picture)ui.feedback.textContent=''
+  ui.manual.hidden=true
+  ui.sharing.showModal()
+  ui.sharing.scrollTop=0
 }
 ui.copyPic.onclick=async()=>{
   try{
